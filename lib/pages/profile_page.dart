@@ -1,19 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/user_model.dart';
 import '../theme/app_colors.dart';
 import '../widgets/page_header.dart';
 import '../widgets/profile_option.dart';
 
 class ProfilePage extends StatelessWidget {
-  final String displayName;
-  final String email;
+  final UserModel user;
   final VoidCallback? onNotificationsTap;
   final VoidCallback? onProfileTap;
 
   const ProfilePage({
     super.key,
-    this.displayName = 'Nirjala',
-    this.email = '',
+    required this.user,
     this.onNotificationsTap,
     this.onProfileTap,
   });
@@ -65,7 +64,7 @@ class ProfilePage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            displayName,
+                            user.displayName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -76,7 +75,7 @@ class ProfilePage extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            email.isEmpty ? 'Preview account' : email,
+                            user.email.isEmpty ? 'Preview account' : user.email,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

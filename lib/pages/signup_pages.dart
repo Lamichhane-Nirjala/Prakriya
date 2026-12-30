@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:prakriya/pages/dashboard_pages.dart';
 
+import '../models/user_model.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/primary_button.dart';
@@ -59,8 +60,10 @@ class _SignupPageState extends State<SignupPage> {
       context,
       MaterialPageRoute(
         builder: (context) => DashboardPage(
-          displayName: nameController.text.trim(),
-          email: emailController.text.trim(),
+          user: UserModel(
+            displayName: nameController.text.trim(),
+            email: emailController.text.trim(),
+          ),
         ),
       ),
     );
