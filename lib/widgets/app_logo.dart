@@ -3,61 +3,77 @@ import 'package:material_ui/material_ui.dart';
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key});
 
+  static const Color navy = Color(0xFF12294D);
+  static const Color lightBlue = Color(0xFFE8EDFA);
+
   @override
   Widget build(BuildContext context) {
-    const navy = Color(0xFF12294D);
+    final textTheme = Theme.of(context).textTheme;
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          height: 58,
-          width: 58,
+          height: 65,
+          width: 65,
           decoration: BoxDecoration(
             color: navy,
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: [
+              BoxShadow(
+                color: navy.withValues(alpha: 0.15),
+                blurRadius: 12,
+                offset: const Offset(0, 5),
+              ),
+            ],
           ),
           child: const Icon(
             Icons.account_balance_outlined,
             color: Colors.white,
-            size: 35,
+            size: 38,
           ),
         ),
 
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
 
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
+            Text(
               'PRAKRIYA',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
+              style: textTheme.titleLarge?.copyWith(
                 color: navy,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
               ),
             ),
-            const SizedBox(width: 5),
+
+            const SizedBox(width: 6),
+
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8EDFA),
-                borderRadius: BorderRadius.circular(4),
+                color: lightBlue,
+                borderRadius: BorderRadius.circular(5),
               ),
-              child: const Text(
+              child: Text(
                 'ID',
-                style: TextStyle(fontSize: 9, color: navy),
+                style: textTheme.labelSmall?.copyWith(
+                  color: navy,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
         ),
 
-        const Text(
+        const SizedBox(height: 3),
+
+        Text(
           'CONSULAR & CITIZEN PORTAL',
-          style: TextStyle(
-            fontSize: 9,
-            letterSpacing: 1,
+          style: textTheme.labelSmall?.copyWith(
             color: Colors.black54,
+            letterSpacing: 1,
           ),
         ),
       ],
