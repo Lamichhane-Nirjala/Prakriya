@@ -1,5 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:prakriya/pages/onboarding_pages1.dart';
+
+import '../theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -29,165 +33,182 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FE),
+      backgroundColor: AppColors.background,
       body: Stack(
         children: [
           Positioned(
             top: -100,
-            right: -80,
-            child: Container(
-              height: 250,
-              width: 250,
-              decoration: BoxDecoration(
-                color: const Color(0xFF4164C8).withOpacity(0.07),
-                shape: BoxShape.circle,
-              ),
+            right: -100,
+            child: _backgroundOrb(
+              260,
+              AppColors.primary.withValues(alpha: 0.06),
             ),
           ),
-
           Positioned(
-            bottom: -120,
-            left: -90,
-            child: Container(
-              height: 280,
-              width: 280,
-              decoration: BoxDecoration(
-                color: const Color(0xFF12294D).withOpacity(0.05),
-                shape: BoxShape.circle,
-              ),
+            bottom: -125,
+            left: -100,
+            child: _backgroundOrb(
+              280,
+              AppColors.darkBlue.withValues(alpha: 0.045),
             ),
           ),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final compact = constraints.maxHeight < 620;
+                final logoSize = math.min(
+                  112.0,
+                  math.max(84.0, constraints.maxWidth * 0.29),
+                );
 
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // App logo
-                Container(
-                  height: 115,
-                  width: 115,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF12294D), Color(0xFF4164C8)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(32),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF12294D).withOpacity(0.22),
-                        blurRadius: 25,
-                        offset: const Offset(0, 12),
+                return SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: compact ? 18 : 28,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: math.max(
+                        0,
+                        constraints.maxHeight - (compact ? 36 : 56),
                       ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.account_balance_outlined,
-                    color: Colors.white,
-                    size: 62,
-                  ),
-                ),
-
-                const SizedBox(height: 32),
-
-                const Text(
-                  'PRAKRIYA',
-                  style: TextStyle(
-                    fontSize: 34,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 4,
-                    color: Color(0xFF12294D),
-                  ),
-                ),
-
-                const SizedBox(height: 10),
-
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE9EEFC),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Text(
-                    'GOVERNMENT SERVICE PORTAL',
-                    style: TextStyle(
-                      fontSize: 10,
-                      letterSpacing: 1.5,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF4164C8),
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 380),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              height: logoSize,
+                              width: logoSize,
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    AppColors.darkBlue,
+                                    AppColors.primary,
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  logoSize * 0.28,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.darkBlue.withValues(
+                                      alpha: 0.18,
+                                    ),
+                                    blurRadius: 28,
+                                    offset: const Offset(0, 12),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(
+                                Icons.account_balance_rounded,
+                                color: Colors.white,
+                                size: logoSize * 0.54,
+                              ),
+                            ),
+                            SizedBox(height: compact ? 22 : 30),
+                            Text(
+                              'PRAKRIYA',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: constraints.maxWidth < 350 ? 29 : 34,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 3.5,
+                                color: AppColors.darkBlue,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 7,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.paleBlue,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: const Text(
+                                'GOVERNMENT SERVICE PORTAL',
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  letterSpacing: 1.2,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: compact ? 18 : 24),
+                            const Text(
+                              'Government services,',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.darkBlue,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            const Text(
+                              'made simpler for everyone.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            SizedBox(height: compact ? 30 : 46),
+                            const SizedBox(
+                              height: 24,
+                              width: 24,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            const Text(
+                              'Preparing your experience...',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: AppColors.muted,
+                              ),
+                            ),
+                            SizedBox(height: compact ? 24 : 34),
+                            const Text(
+                              'ONE PLATFORM  ·  SIMPLER SERVICES',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 9,
+                                letterSpacing: 1.3,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                const SizedBox(height: 20),
-
-                const Text(
-                  'Government services,',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF12294D),
-                  ),
-                ),
-
-                const SizedBox(height: 5),
-
-                const Text(
-                  'made simpler for everyone.',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w500,
-                    color: Color(0xFF4164C8),
-                  ),
-                ),
-
-                const SizedBox(height: 65),
-
-                // Loading indicator
-                const SizedBox(
-                  height: 28,
-                  width: 28,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 3,
-                    color: Color(0xFF4164C8),
-                  ),
-                ),
-
-                const SizedBox(height: 18),
-
-                const Text(
-                  'Preparing your experience...',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.black45,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          const Positioned(
-            bottom: 35,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Text(
-                'ONE PLATFORM. SIMPLER SERVICES.',
-                style: TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 1.8,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF8994AA),
-                ),
-              ),
+                );
+              },
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _backgroundOrb(double size, Color color) {
+    return Container(
+      height: size,
+      width: size,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
 }
