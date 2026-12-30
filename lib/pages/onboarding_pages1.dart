@@ -6,7 +6,7 @@ class OnboardingPage1 extends StatelessWidget {
   const OnboardingPage1({super.key});
 
   static const Color navy = Color(0xFF12294D);
-  static const Color blue = Color(0xFF1A73E8);
+  static const Color blue = Color(0xFF2557D6);
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +56,14 @@ class OnboardingPage1 extends StatelessWidget {
                     width: 170,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF12294D), Color(0xFF4164C8)],
+                        colors: [Color(0xFF12294D), Color(0xFF2557D6)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(38),
                       boxShadow: [
                         BoxShadow(
-                          color: navy.withOpacity(0.20),
+                          color: navy.withValues(alpha: 0.20),
                           blurRadius: 25,
                           offset: const Offset(0, 12),
                         ),
@@ -168,13 +168,13 @@ class OnboardingPage1 extends StatelessWidget {
         borderRadius: BorderRadius.circular(17),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
         ],
       ),
-      child: Icon(icon, color: const Color(0xFF4164C8), size: 27),
+      child: Icon(icon, color: blue, size: 27),
     );
   }
 
@@ -185,7 +185,7 @@ class OnboardingPage1 extends StatelessWidget {
       height: 8,
       width: active ? 25 : 8,
       decoration: BoxDecoration(
-        color: active ? const Color(0xFF1A73E8) : Colors.grey.shade300,
+        color: active ? blue : Colors.grey.shade300,
         borderRadius: BorderRadius.circular(10),
       ),
     );
