@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:prakriya/pages/dashboard_pages.dart';
 import 'package:prakriya/pages/signup_pages.dart';
 
+import '../data/user_data.dart';
+import '../models/user_model.dart';
 import '../theme/app_colors.dart';
 
 class LoginPage extends StatefulWidget {
@@ -37,8 +39,10 @@ class _LoginPageState extends State<LoginPage> {
       context,
       MaterialPageRoute(
         builder: (context) => DashboardPage(
-          displayName: _displayNameFromEmail(email),
-          email: email,
+          user: UserModel(
+            displayName: _displayNameFromEmail(email),
+            email: email,
+          ),
         ),
       ),
     );
@@ -499,5 +503,5 @@ String _displayNameFromEmail(String email) {
         (part) => '${part[0].toUpperCase()}${part.substring(1).toLowerCase()}',
       );
   final displayName = nameParts.join(' ');
-  return displayName.isEmpty ? 'Nirjala' : displayName;
+  return displayName.isEmpty ? demoUser.displayName : displayName;
 }

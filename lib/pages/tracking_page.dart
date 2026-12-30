@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/tracking_data.dart';
 import '../models/service_item.dart';
+import '../models/tracking_model.dart';
 import '../theme/app_colors.dart';
 import '../widgets/page_header.dart';
 import '../widgets/service_card.dart';
@@ -29,50 +31,6 @@ class TrackingPage extends StatefulWidget {
 class _TrackingPageState extends State<TrackingPage> {
   bool showSavedServices = false;
 
-  static const applications = [
-    _TrackedApplication(
-      title: 'e-Passport Renewal',
-      id: '#NPL-2024-8842',
-      status: 'In Transit',
-      stage: 'Biometrics Verified',
-      progress: 0.75,
-      progressLabel: '75%',
-      nextStep: 'Next: Dispatched to Embassy',
-      uploadedDocuments: '4/5 uploaded',
-      actionLabel: 'Upload Remaining',
-      icon: Icons.menu_book_outlined,
-      color: AppColors.primary,
-    ),
-    _TrackedApplication(
-      title: 'Student Visa Pre-Verification',
-      id: '#VIS-ST-991',
-      status: 'Action Needed',
-      stage: 'Financial Documents Under Review',
-      progress: 0.4,
-      progressLabel: '40%',
-      nextStep: '2 pending documents required',
-      uploadedDocuments: '2/4 uploaded',
-      actionLabel: 'Upload Remaining Documents',
-      icon: Icons.school_outlined,
-      color: Color(0xFF7657D5),
-      needsAction: true,
-    ),
-    _TrackedApplication(
-      title: 'PAN Card Online Issuance',
-      id: '#PAN-4412',
-      status: 'Issued',
-      stage: 'Certificate Generated & Dispatched',
-      progress: 1,
-      progressLabel: '100%',
-      nextStep: 'Archived on Central Ledger',
-      uploadedDocuments: 'All verified',
-      actionLabel: 'Download Summary PDF',
-      icon: Icons.credit_card_outlined,
-      color: Color(0xFF405DB5),
-      isComplete: true,
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final savedItems = widget.services
@@ -95,7 +53,7 @@ class _TrackingPageState extends State<TrackingPage> {
             SliverToBoxAdapter(
               child: _TrackingTabs(
                 showSavedServices: showSavedServices,
-                applicationCount: applications.length,
+                applicationCount: trackingApplications.length,
                 savedCount: savedItems.length,
                 onSelect: (showSaved) {
                   setState(() => showSavedServices = showSaved);
@@ -142,32 +100,22 @@ class _TrackingPageState extends State<TrackingPage> {
                   ),
                 ),
             ] else ...[
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                   child: Wrap(
                     spacing: 6,
                     runSpacing: 7,
-                    children: [
-                      _StatusPill(
-                        label: '3 Verified',
-                        color: Color(0xFF254988),
-                        background: Color(0xFFDCEBFF),
-                        icon: Icons.verified_rounded,
-                      ),
-                      _StatusPill(
-                        label: '2 Pending Action',
-                        color: Color(0xFFB7222C),
-                        background: Color(0xFFFFE2E2),
-                        icon: Icons.error_rounded,
-                      ),
-                      _StatusPill(
-                        label: '1 Under Review',
-                        color: Color(0xFF24506B),
-                        background: Color(0xFFD9F0FF),
-                        icon: Icons.more_horiz_rounded,
-                      ),
-                    ],
+                    children: trackingStatusSummaries
+                        .map(
+                          (summary) => _StatusPill(
+                            label: summary.label,
+                            color: summary.color,
+                            background: summary.background,
+                            icon: summary.icon,
+                          ),
+                        )
+                        .toList(),
                   ),
                 ),
               ),
@@ -176,16 +124,17 @@ class _TrackingPageState extends State<TrackingPage> {
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, index) => _ApplicationCard(
-                      application: applications[index],
+                      application: trackingApplications[index],
                       onAction: () => _showMessage(
-                        applications[index].isComplete
+                        trackingApplications[index].isComplete
                             ? 'Summary download will be available soon.'
                             : 'Document upload will be available soon.',
                       ),
-                      onOpen: () =>
-                          _showMessage('${applications[index].title} details'),
+                      onOpen: () => _showMessage(
+                        '${trackingApplications[index].title} details',
+                      ),
                     ),
-                    childCount: applications.length,
+                    childCount: trackingApplications.length,
                   ),
                 ),
               ),
@@ -383,7 +332,7 @@ class _StatusPill extends StatelessWidget {
 }
 
 class _ApplicationCard extends StatelessWidget {
-  final _TrackedApplication application;
+  final TrackingModel application;
   final VoidCallback onAction;
   final VoidCallback onOpen;
 
@@ -654,36 +603,4 @@ class _EmptySavedState extends StatelessWidget {
       ),
     );
   }
-}
-
-class _TrackedApplication {
-  final String title;
-  final String id;
-  final String status;
-  final String stage;
-  final double progress;
-  final String progressLabel;
-  final String nextStep;
-  final String uploadedDocuments;
-  final String actionLabel;
-  final IconData icon;
-  final Color color;
-  final bool needsAction;
-  final bool isComplete;
-
-  const _TrackedApplication({
-    required this.title,
-    required this.id,
-    required this.status,
-    required this.stage,
-    required this.progress,
-    required this.progressLabel,
-    required this.nextStep,
-    required this.uploadedDocuments,
-    required this.actionLabel,
-    required this.icon,
-    required this.color,
-    this.needsAction = false,
-    this.isComplete = false,
-  });
 }

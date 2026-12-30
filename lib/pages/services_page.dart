@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/tracking_data.dart';
 import '../models/service_item.dart';
 import '../theme/app_colors.dart';
 import '../widgets/page_header.dart';
@@ -33,14 +34,9 @@ class ServicesPage extends StatefulWidget {
 class _ServicesPageState extends State<ServicesPage> {
   String selectedCategory = 'All';
 
-  final List<String> categories = [
+  List<String> get categories => [
     'All',
-    'Identification',
-    'Consular Affairs',
-    'Transport',
-    'Tax & Revenue',
-    'Legal & Police',
-    'Support',
+    ...widget.services.map((service) => service.category).toSet(),
   ];
 
   @override
@@ -176,11 +172,14 @@ class _ServicesPageState extends State<ServicesPage> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 2),
                 child: Row(
-                  children: const [
+                  children: [
                     Expanded(
                       child: _SummaryTile(
                         icon: Icons.grid_view_rounded,
-                        value: '06',
+                        value: widget.services.length.toString().padLeft(
+                          2,
+                          '0',
+                        ),
                         label: 'Services',
                         color: AppColors.primary,
                       ),
@@ -189,7 +188,11 @@ class _ServicesPageState extends State<ServicesPage> {
                     Expanded(
                       child: _SummaryTile(
                         icon: Icons.pending_actions_rounded,
-                        value: '02',
+                        value: trackingApplications
+                            .where((application) => !application.isComplete)
+                            .length
+                            .toString()
+                            .padLeft(2, '0'),
                         label: 'In progress',
                         color: Color(0xFFE59B36),
                       ),
@@ -198,7 +201,11 @@ class _ServicesPageState extends State<ServicesPage> {
                     Expanded(
                       child: _SummaryTile(
                         icon: Icons.check_circle_outline_rounded,
-                        value: '01',
+                        value: trackingApplications
+                            .where((application) => application.isComplete)
+                            .length
+                            .toString()
+                            .padLeft(2, '0'),
                         label: 'Completed',
                         color: Color(0xFF2C9B72),
                       ),
